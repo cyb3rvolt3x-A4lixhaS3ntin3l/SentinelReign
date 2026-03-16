@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelReign - AI-Driven Technology Intelligence Platform</title>
+    <meta name="description" content="AI-driven technology intelligence, cybersecurity research, and technical tutorials">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0B0F14',
+                        surface: '#161B22',
+                        accent: '#00E5FF',
+                        highlight: '#7A5FFF',
+                        text: '#E6EDF3'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0B0F14;
+            color: #E6EDF3;
+        }
+        
+        .glass-panel {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3),
+                        0 0 40px rgba(0, 229, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00E5FF 0%, #7A5FFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 229, 255, 0.2);
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0B0F14;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #7A5FFF;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00E5FF;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav x-data="{ mobileMenuOpen: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'glass-panel': scrolled, 'bg-transparent': !scrolled }"
+         class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-shield-halved text-accent text-2xl"></i>
+                        <span class="text-xl font-bold gradient-text">SentinelReign</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#news" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">News</a>
+                        <a href="#cybersecurity" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Cybersecurity</a>
+                        <a href="#threats" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Threats</a>
+                        <a href="#technology" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Technology</a>
+                        <a href="#science" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Science</a>
+                        <a href="#tutorials" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Tutorials</a>
+                    </div>
+                </div>
+                
+                <!-- Search & Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." 
+                               class="bg-surface border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-accent w-48">
+                        <i class="fas fa-search absolute right-3 top-2.5 text-gray-400"></i>
+                    </div>
+                    <a href="/admin" class="bg-highlight hover:bg-opacity-80 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+                        Admin
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                            class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-surface focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" 
+             x-transition
+             class="md:hidden glass-panel border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#news" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">News</a>
+                <a href="#cybersecurity" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">Cybersecurity</a>
+                <a href="#threats" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">Threats</a>
+                <a href="#technology" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">Technology</a>
+                <a href="#tutorials" class="hover:bg-surface block px-3 py-2 rounded-md text-base font-medium">Tutorials</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent opacity-10 rounded-full filter blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-highlight opacity-10 rounded-full filter blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center hero-content">
+                <div class="mb-6">
+                    <i class="fas fa-brain text-accent text-6xl mb-4"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="gradient-text">AI-Driven</span><br>
+                    Technology Intelligence
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl mx-auto">
+                    Autonomous research, verification, and publication of cybersecurity insights, 
+                    technology analysis, and technical tutorials.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#latest" class="bg-accent hover:bg-opacity-80 text-background px-8 py-4 rounded-lg font-semibold text-lg transition-all neon-glow">
+                        Explore Content
+                    </a>
+                    <a href="#about" class="border border-accent text-accent hover:bg-accent hover:bg-opacity-10 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Learn More
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="glass-panel rounded-xl p-6 card-hover">
+                        <div class="text-3xl font-bold gradient-text counter" data-target="1000">0</div>
+                        <div class="text-gray-400 mt-2">Articles Published</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6 card-hover">
+                        <div class="text-3xl font-bold gradient-text counter" data-target="50">0</div>
+                        <div class="text-gray-400 mt-2">Topics Covered</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6 card-hover">
+                        <div class="text-3xl font-bold gradient-text counter" data-target="24">0</div>
+                        <div class="text-gray-400 mt-2">Hour Coverage</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6 card-hover">
+                        <div class="text-3xl font-bold gradient-text counter" data-target="100">0</div>
+                        <div class="text-gray-400 mt-2">Sources Monitored</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Breaking News Ticker -->
+    <div class="bg-surface border-y border-gray-800 py-3 overflow-hidden">
+        <div class="flex items-center">
+            <div class="flex-shrink-0 px-4">
+                <span class="bg-red-600 text-white px-3 py-1 rounded text-sm font-bold animate-pulse">
+                    <i class="fas fa-bolt mr-2"></i>BREAKING
+                </span>
+            </div>
+            <div class="overflow-hidden flex-1">
+                <div class="whitespace-nowrap breaking-news-ticker">
+                    <span class="inline-block px-4">🔴 New ransomware variant discovered targeting healthcare systems</span>
+                    <span class="inline-block px-4">⚡ Zero-day vulnerability found in popular enterprise software</span>
+                    <span class="inline-block px-4">🛡️ Major security update released for Linux kernel</span>
+                    <span class="inline-block px-4">📊 AI threat detection accuracy reaches 99.7%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Latest Articles Section -->
+    <section id="latest" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Latest <span class="gradient-text">Intelligence</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Real-time analysis and insights from our AI research agents</p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="category-filter active bg-accent text-background px-6 py-2 rounded-full font-medium transition-all">All</button>
+                <button class="category-filter bg-surface hover:bg-opacity-80 px-6 py-2 rounded-full font-medium transition-all">Cybersecurity</button>
+                <button class="category-filter bg-surface hover:bg-opacity-80 px-6 py-2 rounded-full font-medium transition-all">Threats</button>
+                <button class="category-filter bg-surface hover:bg-opacity-80 px-6 py-2 rounded-full font-medium transition-all">Technology</button>
+                <button class="category-filter bg-surface hover:bg-opacity-80 px-6 py-2 rounded-full font-medium transition-all">Tutorials</button>
+            </div>
+            
+            <!-- Articles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 article-grid">
+                <!-- Article Card 1 -->
+                <article class="glass-panel rounded-xl overflow-hidden card-hover article-card" data-category="cybersecurity">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="Cybersecurity" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-accent text-background px-3 py-1 rounded-full text-xs font-bold">CYBERSECURITY</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-400 mb-3">
+                            <i class="far fa-clock mr-2"></i>
+                            <span>2 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <i class="far fa-eye mr-2"></i>
+                            <span>1.2k views</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-accent cursor-pointer transition-colors">Advanced Persistent Threats: New Tactics in 2024</h3>
+                        <p class="text-gray-400 mb-4 line-clamp-3">Comprehensive analysis of emerging APT techniques and defense strategies for modern enterprises.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#APT</span>
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#ThreatIntel</span>
+                            </div>
+                            <a href="#" class="text-accent hover:text-white transition-colors">
+                                Read More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 2 -->
+                <article class="glass-panel rounded-xl overflow-hidden card-hover article-card" data-category="threats">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800" alt="Threat Intelligence" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">THREAT</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-400 mb-3">
+                            <i class="far fa-clock mr-2"></i>
+                            <span>4 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <i class="far fa-eye mr-2"></i>
+                            <span>2.8k views</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-accent cursor-pointer transition-colors">Banking Trojan Analysis: Technical Deep Dive</h3>
+                        <p class="text-gray-400 mb-4 line-clamp-3">Detailed breakdown of infection vectors, persistence mechanisms, and mitigation strategies.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#Malware</span>
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#Analysis</span>
+                            </div>
+                            <a href="#" class="text-accent hover:text-white transition-colors">
+                                Read More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Article Card 3 -->
+                <article class="glass-panel rounded-xl overflow-hidden card-hover article-card" data-category="technology">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800" alt="Technology" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-highlight text-white px-3 py-1 rounded-full text-xs font-bold">TECHNOLOGY</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-400 mb-3">
+                            <i class="far fa-clock mr-2"></i>
+                            <span>6 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <i class="far fa-eye mr-2"></i>
+                            <span>3.5k views</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-accent cursor-pointer transition-colors">Quantum Computing: Implications for Cybersecurity</h3>
+                        <p class="text-gray-400 mb-4 line-clamp-3">Exploring how quantum advances will reshape encryption and security protocols.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#Quantum</span>
+                                <span class="bg-surface px-3 py-1 rounded text-xs">#Encryption</span>
+                            </div>
+                            <a href="#" class="text-accent hover:text-white transition-colors">
+                                Read More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="/articles" class="inline-block border border-accent text-accent hover:bg-accent hover:bg-opacity-10 px-8 py-3 rounded-lg font-medium transition-all">
+                    View All Articles <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Threat Intelligence Section -->
+    <section id="threats" class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Threat <span class="gradient-text">Intelligence</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Real-time analysis of emerging cyber threats and vulnerabilities</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Threat Map -->
+                <div class="glass-panel rounded-xl p-6">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-globe text-accent mr-2"></i>Global Threat Landscape</h3>
+                    <div class="bg-background rounded-lg h-64 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20">
+                            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-red-500 rounded-full animate-ping"></div>
+                            <div class="absolute top-1/3 right-1/4 w-2 h-2 bg-orange-500 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+                            <div class="absolute bottom-1/4 left-1/3 w-2 h-2 bg-yellow-500 rounded-full animate-ping" style="animation-delay: 1s;"></div>
+                        </div>
+                        <i class="fas fa-shield-virus text-6xl text-accent opacity-50"></i>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-red-500">24</div>
+                            <div class="text-sm text-gray-400">Critical Alerts</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-orange-500">156</div>
+                            <div class="text-sm text-gray-400">Active Threats</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">98.5%</div>
+                            <div class="text-sm text-gray-400">Detection Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Threats List -->
+                <div class="glass-panel rounded-xl p-6">
+                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-exclamation-triangle text-accent mr-2"></i>Recent Threats</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-background rounded-lg hover:bg-opacity-80 transition-all cursor-pointer">
+                            <div class="flex-shrink-0 w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-bug text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold mb-1">Ransomware Campaign Targeting Healthcare</h4>
+                                <p class="text-sm text-gray-400">New variant exploiting unpatched VPN vulnerabilities</p>
+                                <div class="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                    <span><i class="fas fa-clock mr-1"></i>1 hour ago</span>
+                                    <span class="text-red-400"><i class="fas fa-arrow-up mr-1"></i>Critical</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 bg-background rounded-lg hover:bg-opacity-80 transition-all cursor-pointer">
+                            <div class="flex-shrink-0 w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-secret text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold mb-1">Phishing Campaign Using AI-Generated Content</h4>
+                                <p class="text-sm text-gray-400">Sophisticated social engineering tactics detected</p>
+                                <div class="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                    <span><i class="fas fa-clock mr-1"></i>3 hours ago</span>
+                                    <span class="text-orange-400"><i class="fas fa-arrow-up mr-1"></i>High</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 bg-background rounded-lg hover:bg-opacity-80 transition-all cursor-pointer">
+                            <div class="flex-shrink-0 w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-code text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold mb-1">Zero-Day in Popular CMS Platform</h4>
+                                <p class="text-sm text-gray-400">Patch available, immediate update recommended</p>
+                                <div class="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                    <span><i class="fas fa-clock mr-1"></i>5 hours ago</span>
+                                    <span class="text-yellow-400"><i class="fas fa-minus mr-1"></i>Medium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tutorial Clusters Section -->
+    <section id="tutorials" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Tutorial <span class="gradient-text">Clusters</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Comprehensive learning paths curated by AI</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tutorial Cluster 1 -->
+                <div class="glass-panel rounded-xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mr-4">
+                            <i class="fab fa-linux text-background text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Linux Privilege Escalation</h3>
+                            <p class="text-sm text-gray-400">5 modules • Intermediate</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-accent mr-2"></i>
+                            Sudo Vulnerabilities
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-accent mr-2"></i>
+                            Kernel Exploits
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-accent mr-2"></i>
+                            File Permission Attacks
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-accent mr-2"></i>
+                            Defense Strategies
+                        </li>
+                    </ul>
+                    <a href="#" class="block text-center bg-surface hover:bg-accent hover:text-background py-2 rounded-lg font-medium transition-all">
+                        Start Learning
+                    </a>
+                </div>
+                
+                <!-- Tutorial Cluster 2 -->
+                <div class="glass-panel rounded-xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-highlight rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-halved text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Network Security Fundamentals</h3>
+                            <p class="text-sm text-gray-400">8 modules • Beginner</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-highlight mr-2"></i>
+                            Firewall Configuration
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-highlight mr-2"></i>
+                            IDS/IPS Systems
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-highlight mr-2"></i>
+                            Network Monitoring
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-highlight mr-2"></i>
+                            Incident Response
+                        </li>
+                    </ul>
+                    <a href="#" class="block text-center bg-surface hover:bg-highlight hover:text-white py-2 rounded-lg font-medium transition-all">
+                        Start Learning
+                    </a>
+                </div>
+                
+                <!-- Tutorial Cluster 3 -->
+                <div class="glass-panel rounded-xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Secure Coding Practices</h3>
+                            <p class="text-sm text-gray-400">6 modules • Advanced</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            OWASP Top 10
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            Input Validation
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            Cryptography Basics
+                        </li>
+                        <li class="flex items-center text-sm">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            Code Review Techniques
+                        </li>
+                    </ul>
+                    <a href="#" class="block text-center bg-surface hover:bg-green-600 hover:text-white py-2 rounded-lg font-medium transition-all">
+                        Start Learning
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-shield-halved text-accent text-2xl"></i>
+                        <span class="text-xl font-bold gradient-text">SentinelReign</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        AI-driven technology intelligence platform for cybersecurity professionals, researchers, and enthusiasts.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">Cybersecurity</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Threat Intelligence</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Technology</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-accent transition-colors">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Research Papers</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Knowledge Base</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-surface rounded-lg flex items-center justify-center hover:bg-accent hover:text-background transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-surface rounded-lg flex items-center justify-center hover:bg-accent hover:text-background transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-surface rounded-lg flex items-center justify-center hover:bg-accent hover:text-background transition-all">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 SentinelReign. All rights reserved. Powered by AI.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero content animation
+        gsap.from(".hero-content > *", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+        
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                innerText: target,
+                duration: 2,
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 80%",
+                },
+                snap: { innerText: 1 },
+                ease: "power1.inOut"
+            });
+        });
+        
+        // Article cards animation
+        gsap.from(".article-card", {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: ".article-grid",
+                start: "top 80%",
+            }
+        });
+        
+        // Breaking news ticker
+        gsap.to(".breaking-news-ticker", {
+            xPercent: -50,
+            repeat: -1,
+            duration: 30,
+            ease: "linear"
+        });
+        
+        // Category filter functionality
+        document.querySelectorAll('.category-filter').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.category-filter').forEach(b => {
+                    b.classList.remove('bg-accent', 'text-background');
+                    b.classList.add('bg-surface');
+                });
+                this.classList.remove('bg-surface');
+                this.classList.add('bg-accent', 'text-background');
+                
+                const category = this.textContent.toLowerCase();
+                document.querySelectorAll('.article-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
